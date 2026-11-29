@@ -32,7 +32,7 @@ echo "Do you want to copy source files?"
 echo "[N] - No, [y] - yes"
 echo ""
 
-read -t 5 -n 1 -s key
+read -t 5 -n 1 -s key < /dev/tty
 if [[ "$key" == "Y" || "$key" == "y" ]]; then
 	echo "Copying source files in ~/.pkg..."
 	echo ""
