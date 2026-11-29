@@ -20,6 +20,7 @@ cd ~
 git clone https://github.com/themythicdragonultra-source/pkg-installer
 cd pkg-installer
 
+echo ""
 echo "Creating directories..."
 echo ""
 sleep 1
