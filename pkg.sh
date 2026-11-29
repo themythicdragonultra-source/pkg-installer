@@ -1,15 +1,5 @@
 #!/bin/bash
 
-if [ -z "$1" ]; then
-	echo ""
-    	echo "PKG v0.0.1 by TheLinuxDragon"
-	echo ""
-	echo "Usage:"
-    	echo "pkg package-name"
-	exit 0
-fi
-package="$1"
-
 echo ""
 echo "PKG v0.0.1 by TheLinuxDragon"
 echo "[WARNING] Script needs sudo privelleges to run,so make sure you know,what you are doing!"
@@ -17,12 +7,13 @@ echo ""
 
 sudo -v
 if [ $? -ne 0 ]; then
-	echo "Auth error!"
-    	exit 1
+        echo "Auth error!"
+        exit 1
 fi
 
 sleep 1
 mkdir -p ~/.cache/pkg/logs
+mkdir ~/.cache/pkg/updates
 cd ~/.cache/pkg/logs
 
 DATE=$(date +%Y:%m:%d)
@@ -36,8 +27,144 @@ done
 log="${DATE}-$((MAX+1)).log"
 touch $log
 
+package="$1"
+
 cd ~
 
+if [ -z "$1" ]; then
+	echo ""
+    	echo "PKG v0.0.1 by TheLinuxDragon"
+	echo ""
+	echo "Usage:"
+    	echo "pkg package-name"
+	echo ""
+
+	echo "Update the system?"
+	echo "[Y] -Yes, [n] - no"
+	echo ""
+
+	read -t 5 -n 1 -s key
+	if [[ "$key" == "Y" || "$key" == "y" ]]; then
+		echo "Updating the system via yay..."
+		echo ""
+		sleep 1
+		
+		rm .cache/pkg/logs/update.log
+		touch .cache/pkg/logs/update.log		
+
+		yay --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/logs/update.log || { echo "System update failed"; exit 1; }
+		sudo mkinitcpio -P >> ~/.cache/pkg/logs/update.log
+
+		echo "Succesful System Update!"
+		exit 0
+	elif [[ "$key" == "N" || "$key" == "n" ]]; then
+		exit 0
+	else
+		echo "Updating the system via yay..."
+                echo ""
+                sleep 1
+
+		rm .cache/pkg/logs/update.log
+                touch .cache/pkg/logs/update.log
+
+                yay --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/logs/update.log || { echo "System update fail>ed"; exit 1; } 
+                sudo mkinitcpio -P >> ~/.cache/pkg/logs/update.log
+
+                echo "Succesful System Update!"
+		exit 0
+	fi
+fi
+
+if [[ "$package" == "--update" ]]; then
+	echo ""
+	echo "Do you want to update PKG?"
+	echo "[Y] - Yes, [n] - no"
+	echo ""
+	sleep 1
+
+	read -t 5 -n 1 -s key
+	if [[ "$key" == "Y" || "$key" == "y" ]]; then
+		echo "Updating PKG..."
+		echo ""
+		sleep 1
+
+		cd .cache/pkg/updates
+		git clone https://github.com/themythicdragonultra-source/pkg-installer
+		cd pkg-installer
+
+		echo "Do you want to copy source files?"
+		echo "[N] - No, [y] - yes"
+		echo ""
+
+		read -t 5 -n 1 -s key
+		if [[ "$key" == "Y" || "$key" == "y" ]]; then
+			echo "Copying source files in ~/.pkg..."
+			echo ""
+			sleep 1
+
+			mkdir ~/.pkg
+			mv pkg.sh ~/.pkg/pkg.sh
+			mv version ~/.pkg/version
+			mv install.sh ~/.pkg/install.sh
+	
+			rm README.md
+			rm LICENSE
+		elif [[ "$key" == "N" || "$key" == "n" ]]; then
+        		true
+		else
+        		true
+		fi
+
+		sudo mkdir -p /usr/local/bin
+		sudo mv pkg /usr/local/bin/pkg
+		sudo chmod +x /usr/local/bin/pkg
+		
+		echo "PKG updated successfully!"
+		sleep 1
+		exit 0
+	elif [[ "$key" == "N" || "$key" == "n" ]];then
+		exit 0
+	else
+		  echo "Updating PKG..."
+                echo ""
+                sleep 1
+
+                cd .cache/pkg/updates
+                git clone https://github.com/themythicdragonultra-source/pkg-installer
+                cd pkg-installer
+
+                echo "Do you want to copy source files?"
+                echo "[N] - No, [y] - yes"
+                echo ""
+
+                read -t 5 -n 1 -s key
+                if [[ "$key" == "Y" || "$key" == "y" ]]; then
+                        echo "Copying source files in ~/.pkg..."
+                        echo ""
+                        sleep 1
+
+                        mkdir ~/.pkg
+                        mv pkg.sh ~/.pkg/pkg.sh
+                        mv version ~/.pkg/version
+                        mv install.sh ~/.pkg/install.sh
+
+                        rm README.md
+                        rm LICENSE
+                elif [[ "$key" == "N" || "$key" == "n" ]]; then
+                        true
+                else
+                        true
+                fi
+
+                sudo mkdir -p /usr/local/bin
+                sudo mv pkg /usr/local/bin/pkg
+                sudo chmod +x /usr/local/bin/pkg
+
+		echo "PKG updated successfully!"
+                sleep 1
+                exit 0
+	fi
+fi
 sleep 1
 echo ""
 echo "What do you want to do with $package?"
