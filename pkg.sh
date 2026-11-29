@@ -144,7 +144,7 @@ if [[ "$package" == "--update" ]]; then
                 sleep 1
 
 		rm -rf .cache/pkg/updates/pkg-installer
-		rm -rf /usr/local/bin/pkg
+		sudo rm /usr/local/bin/pkg
 
                 cd .cache/pkg/updates
                 git clone https://github.com/themythicdragonultra-source/pkg-installer
