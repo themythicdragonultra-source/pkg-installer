@@ -96,6 +96,9 @@ if [[ "$package" == "--update" ]]; then
 		echo ""
 		sleep 1
 
+		rm -rf .cache/pkg/updates/pkg-installer
+		sudo rm /usr/local/bin/pkg
+
 		cd .cache/pkg/updates
 		git clone https://github.com/themythicdragonultra-source/pkg-installer
 		cd pkg-installer
@@ -139,6 +142,9 @@ if [[ "$package" == "--update" ]]; then
 		  echo "Updating PKG..."
                 echo ""
                 sleep 1
+
+		rm -rf .cache/pkg/updates/pkg-installer
+		rm -rf /usr/local/bin/pkg
 
                 cd .cache/pkg/updates
                 git clone https://github.com/themythicdragonultra-source/pkg-installer
