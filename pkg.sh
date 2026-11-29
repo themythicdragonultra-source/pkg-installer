@@ -1,15 +1,12 @@
 #!/bin/bash
 
 echo ""
-echo "PKG v0.0.1 by TheLinuxDragon"
+echo "PKG v0.0.2 by TheLinuxDragon"
+echo "Usage:"
+echo "pkg package-name"
+echo ""
 echo "[WARNING] Script needs sudo privelleges to run,so make sure you know,what you are doing!"
 echo ""
-
-sudo -v
-if [ $? -ne 0 ]; then
-        echo "Auth error!"
-        exit 1
-fi
 
 sleep 1
 mkdir -p ~/.cache/pkg/logs
@@ -32,13 +29,13 @@ package="$1"
 cd ~
 
 if [ -z "$1" ]; then
+	sudo -v
+	if [ $? -ne 0 ]; then
+        	echo "Auth error!"
+        	exit 1
+	fi
+	
 	echo ""
-    	echo "PKG v0.0.1 by TheLinuxDragon"
-	echo ""
-	echo "Usage:"
-    	echo "pkg package-name"
-	echo ""
-
 	echo "Update the system?"
 	echo "[Y] -Yes, [n] - no"
 	echo ""
@@ -56,8 +53,11 @@ if [ -z "$1" ]; then
 		sudo mkinitcpio -P >> ~/.cache/pkg/logs/update.log
 
 		echo "Succesful System Update!"
+
+		sudo -k
 		exit 0
 	elif [[ "$key" == "N" || "$key" == "n" ]]; then
+		sudo -k
 		exit 0
 	else
 		echo "Updating the system via yay..."
@@ -71,8 +71,16 @@ if [ -z "$1" ]; then
                 sudo mkinitcpio -P >> ~/.cache/pkg/logs/update.log
 
                 echo "Succesful System Update!"
+
+		sudo -k
 		exit 0
 	fi
+fi
+
+sudo -v
+if [ $? -ne 0 ]; then
+        echo "Auth error!"
+        exit 1
 fi
 
 if [[ "$package" == "--update" ]]; then
@@ -121,8 +129,11 @@ if [[ "$package" == "--update" ]]; then
 		
 		echo "PKG updated successfully!"
 		sleep 1
+
+		sudo -k
 		exit 0
 	elif [[ "$key" == "N" || "$key" == "n" ]];then
+		sudo -k
 		exit 0
 	else
 		  echo "Updating PKG..."
@@ -162,6 +173,8 @@ if [[ "$package" == "--update" ]]; then
 
 		echo "PKG updated successfully!"
                 sleep 1
+		
+		sudo -k
                 exit 0
 	fi
 fi
