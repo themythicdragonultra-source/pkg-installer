@@ -56,6 +56,7 @@ fi
 
 echo "Installing binaries..."
 echo "[WARNING] Script will need sudo rights to install binaries in /usr/local/bin!"
+echo ""
 sleep 1
 
 sudo mkdir -p /usr/local/bin
