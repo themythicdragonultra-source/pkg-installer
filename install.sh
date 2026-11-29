@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# curl -fsSL https://raw.githubusercontent.com/themythicdragonultra-source/pkg-installer/main/install.sh | bash
+
 echo ""
 echo "PKG installer script by TheLinuxDragon"
 echo "[WARNING] Script needs 'git' package to run!"
