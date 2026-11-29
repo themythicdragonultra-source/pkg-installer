@@ -33,7 +33,6 @@ echo ""
 
 read -t 5 -n 1 -s key
 if [[ "$key" == "Y" || "$key" == "y" ]]; then
-	
 	echo "Copying source files in ~/.pkg..."
 	echo ""
 	sleep 1
@@ -48,7 +47,6 @@ if [[ "$key" == "Y" || "$key" == "y" ]]; then
 	
 	rm README.md
 	rm LICENSE
-
 elif [[ "$key" == "N" || "$key" == "n" ]]; then
         true
 else
