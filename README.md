@@ -1,6 +1,6 @@
 # pkg-installer
 My installer 'pkg' written on bash
-Works only on Arch Linux (for now)!
+Works only on Arch Linux with base-devel,git,yay (for now)!
 
 
 You can install it with command:
@@ -22,6 +22,6 @@ PKG requires root to work properly. To avoid asking password in middle of the sc
 
 # How can I install it?
 
-PKG can be installed in a 2 ways. You can download the binary from release (or extract it from source code or even built it manually by installing 'shc' and running 'shc -f /location/of/pkg.sh' and then 'mv /location/of/pkg.sh.c.x /location/of/pkg') and place it manually in '/usr/local/bin' (no chmod +x needed!) or you can open your terminal,ensure,that git is installed (sudo pacman -S base-devel git),install yay (if needed) and run the command 'curl -fsSL https://raw.githubusercontent.com/themythicdragonultra-source/pkg-installer/main/install.sh | bash'. Before running,ensure that link is pointing to correct file in correct repository and check its source code.
+PKG can be installed in a 2 ways. You can download the binary from release (or extract it from source code or even built it manually by installing 'shc' and running 'shc -f /location/of/pkg.sh' and then 'mv /location/of/pkg.sh.c.x /location/of/pkg') and place it manually in '/usr/local/bin' (no chmod +x needed!) or you can open your terminal,ensure,that git is installed (sudo pacman -S base-devel git),install yay (if isn't already installed) and run the command 'curl -fsSL https://raw.githubusercontent.com/themythicdragonultra-source/pkg-installer/main/install.sh | bash'. Before running,ensure that link is pointing to correct file in correct repository and check its source code.
 
 # Thank you for your attention! I hope you will like it;)
