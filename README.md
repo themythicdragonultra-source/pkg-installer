@@ -1,5 +1,5 @@
 # pkg-installer
-My installer 'pkg' written on bash
+My installer 'pkg' written on bash.
 Works only on Arch Linux with base-devel,git,yay (for now)!
 
 
