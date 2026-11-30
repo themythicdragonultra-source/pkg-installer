@@ -32,7 +32,7 @@ sudo chmod +x /usr/local/bin/pkg
 echo "Remove source files?"
 echo "[Y] - Yes, [n] -No"
 
-read -t 5 -n 1 -s key > /dev/tty
+read -t 5 -n 1 -s key < /dev/tty
 if [[ "$key" == "Y" || "$key" == "y" ]]; then
 	cd ~
 	rm -rf ~/pkg-installer
