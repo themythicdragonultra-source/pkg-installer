@@ -105,26 +105,8 @@ if [[ "$package" == "--update" ]]; then
 		git clone https://github.com/themythicdragonultra-source/pkg-installer
 		cd pkg-installer
 
-		echo "Do you want to copy source files?"
-		echo "[N] - No, [y] - yes"
-		echo ""
-
-		read -t 5 -n 1 -s key
-		if [[ "$key" == "Y" || "$key" == "y" ]]; then
-			echo "Copying source files in ~/pkg-installer..."
-			echo ""
-			sleep 1
-
-			mkdir ~/pkg-installer
-			cp -r ~/.cache/pkg/updates/pkg-installer ~
-		elif [[ "$key" == "N" || "$key" == "n" ]]; then
-        		true
-		else
-        		true
-		fi
-
 		sudo mkdir -p /usr/local/bin
-		sudo cp pkg /usr/local/bin/pkg
+		sudo mv pkg /usr/local/bin/pkg
 		sudo chmod +x /usr/local/bin/pkg
 		
 		echo "PKG updated successfully!"
@@ -143,26 +125,8 @@ if [[ "$package" == "--update" ]]; then
                 git clone https://github.com/themythicdragonultra-source/pkg-installer
                 cd pkg-installer
 
-                echo "Do you want to copy source files?"
-                echo "[N] - No, [y] - yes"
-                echo ""
-
-                read -t 5 -n 1 -s key
-                if [[ "$key" == "Y" || "$key" == "y" ]]; then
-                        echo "Copying source files in ~/.pkg..."
-                        echo ""
-                        sleep 1
-
-                        mkdir ~/pkg-updates
-                        cp -r ~/.cache/pkg/updates/pkg-installer ~ 
-                elif [[ "$key" == "N" || "$key" == "n" ]]; then
-                        true
-                else
-                        true
-                fi
-
                 sudo mkdir -p /usr/local/bin
-                sudo cp pkg /usr/local/bin/pkg
+                sudo mv pkg /usr/local/bin/pkg
                 sudo chmod +x /usr/local/bin/pkg
 
 		echo "PKG updated successfully!"
