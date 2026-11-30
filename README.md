@@ -13,7 +13,7 @@ PKG is a smart layer above pacman,yay,flatpak (and snap soon) written in bash (s
 
 # How it works?
 
-PKG check for unique actions (like --updates),then gets package name and quietly installs it,writing process in '~/.cache/pkg/logs' in 'yyyy:mm:dd:num.log' and system updates in '~/.cache/pkg/logs/update.log'.
+PKG check for unique actions (like --updates),then gets package name and quietly installs it,writing process in "~/.cache/pkg/logs" in "yyyy:mm:dd:num.log" and system updates in "~/.cache/pkg/logs/update.log".
 When updating it clones the repository and swaps the binary (pkg) in '/usr/local/bin'.
 
 # Is it safe?
