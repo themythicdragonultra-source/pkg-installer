@@ -20,5 +20,8 @@ When updating it clones the repository and swaps the binary (pkg) in '/usr/local
 
 PKG requires root to work properly. To avoid asking password in middle of the script it ask for password for one script session and kills sudo at the end with 'sudo -k'. However it doesn't work as root all of the time,it just gets permission to ask it without a password. All packages,installed with yay and flatpak are being run without 'sudo'.
 
+# How can I install it?
+
+PKG can be installed in a 2 ways. You can download the source code or the binary from release and place it manually in '/usr/local/bin' (no chmod +x needed!) or you can open your terminal,ensure,that git is installed (sudo pacman -S base-devel git),install yay (if needed) and run the command 'curl -fsSL https://raw.githubusercontent.com/themythicdragonultra-source/pkg-installer/main/install.sh | bash'. Before running ensure that link is pointing to coorect file in correct repository and check its source code.
 
 # Thank you for your attention! I hope you will like it;)
