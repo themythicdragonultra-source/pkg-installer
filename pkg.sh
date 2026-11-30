@@ -1,7 +1,7 @@
 #!/bin/bash
 
 echo ""
-echo "PKG v0.0.2 by TheLinuxDragon"
+echo "PKG v0.0.3 by TheLinuxDragon"
 echo "Usage:"
 echo "pkg package-name"
 echo ""
@@ -131,13 +131,8 @@ if [[ "$package" == "--update" ]]; then
 		sudo chmod +x /usr/local/bin/pkg
 		
 		echo "PKG updated successfully!"
-		sleep 1
-
-		sudo -k
-		exit 0
 	elif [[ "$key" == "N" || "$key" == "n" ]];then
-		sudo -k
-		exit 0
+		true
 	else
 		  echo "Updating PKG..."
                 echo ""
@@ -178,53 +173,118 @@ if [[ "$package" == "--update" ]]; then
                 sudo chmod +x /usr/local/bin/pkg
 
 		echo "PKG updated successfully!"
-                sleep 1
-		
-		sudo -k
-                exit 0
 	fi
-fi
-sleep 1
-echo ""
-echo "What do you want to do with $package?"
-echo "[1] - Install, [2] - Uninstall"
-echo ""
+elif [[ "$package" == "--flatpak" ]]; then
+	flatpackage="$2"
 
-read -t 5 -n 1 -s key
-if [[ "$key" == "1" ]]; then
-	echo "Installing $package with yay..."
-	echo ""
 	sleep 1
-	yay -S $package --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/$log || { echo "Uninstallation failed"; exit 1; }
-	
 	echo ""
-	echo "Clear yay cache?"
-	echo "[Y] - clear [n] - keep"
+	echo "What do you want to do with $flatpackage?"
+	echo "[1] - Install (from FlatHub), [2] - Remove"
 	echo ""
-	
+
 	read -t 5 -n 1 -s key
-	if [[ "$key" == "Y" || "$key" == "y" ]]; then
-		rm -rf ~/.cache/yay/$package
-	elif [[ "$key" == "n" ]]; then
-		true
-	else
-		rm -rf ~/.cache/yay/$package
-	fi
-elif [[ "$key" == "2" ]]; then
-	echo "Removing $package..."
-	echo ""
-	sleep 1
+	if [[ "$key" == "1" ]]; then
+		echo "Installing $flatpackage from FlatHub..."
+		echo ""
+		sleep 1
 
-	if pacman -Qq $package &>/dev/null; then
-	yay -Rns $package --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/$log || { echo "Uninstallation failed"; exit 1; }
+		flatpak install -y --noninteractive flathub $flatpackage >> ~/.cache/pkg/$log || { echo "Installation failed"; exit 1; }
+		
+		echo "Do you want to give $flatpackage permissions to secrets (kdewallet/gnome keyring)?"
+		echo "[N] - No, [y] - yes"
+		echo ""
+
+		read -t 5 -n 1 -s key
+		if [[ "$key" == "Y" || "$key" == "y" ]]; then
+			echo "Granting permissions to $flatpackage..."
+			echo ""
+			sleep 1
+
+			sudo flatpak override --talk-name=org.freedesktop.secrets $flatpackage
+			sudo flatpak override --talk-name=org.kde.kwalletd5 $flatpackage
+			sudo flatpak override --talk-name=org.kde.kwalletd6 $flatpackage
+		elif [[ "$key" == "N" || "$key" == "n" ]]; then
+			true
+		else
+			true
+		fi
+	elif [[ "$key" == "2" ]]; then 
+		echo "Do you want to remove permissions from $flatpackage?"
+		echo "[Y] - Yes, [n] -No"
+		echo ""
+
+		read -t 5 -n 1 -s key
+		if [[ "$key" == "Y" || "$key" == "y" ]]; then
+			echo "Removing $flatpackage permissions..."
+			echo ""
+			sleep 1
+
+			sudo flatpak override --reset "$flatpackage"
+			flatpak permission-reset "$flatpackage"
+		elif [[ "$key" == "N" || "$key" == "n" ]]; then
+			true
+		else
+			echo "Removing $flatpackage permissions..."
+			echo ""
+			sleep 1
+
+			sudo flatpak override --reset $flatpackage
+			flatpak permission-reset $flatpackage
+		fi
+
+		echo "Removing $flatpackage..."
+		echo ""
+		sleep 1
+
+		flatpak remove -y --noninteractive $flatpackage >> ~/.cache/pkg/$log || { echo "Uninstallation failed"; exit 1; }
 	fi
-	echo "Erasing package data..."
-	echo ""
+else
 	sleep 1
-	sudo rm -rf $(find ~ -iname "*${package}*" 2>/dev/null)
+	echo ""
+	echo "What do you want to do with $package?"
+	echo "[1] - Install, [2] - Remove"
+	echo ""
+
+	read -t 5 -n 1 -s key
+	if [[ "$key" == "1" ]]; then
+		echo "Installing $package with yay..."
+		echo ""
+		sleep 1
+
+		yay -S $package --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/$log || { echo "Uninstallation failed"; exit 1; }
+	
+		echo ""
+		echo "Clear yay cache?"
+		echo "[Y] - clear [n] - keep"
+		echo ""
+	
+		read -t 5 -n 1 -s key
+		if [[ "$key" == "Y" || "$key" == "y" ]]; then
+			rm -rf ~/.cache/yay/$package
+		elif [[ "$key" == "n" ]]; then
+			true
+		else
+			rm -rf ~/.cache/yay/$package
+		fi
+	elif [[ "$key" == "2" ]]; then
+		echo "Removing $package..."
+		echo ""
+		sleep 1
+
+		if pacman -Qq $package &>/dev/null; then
+		yay -Rns $package --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/$log || { echo "Uninstallation failed"; exit 1; }
+		fi
+
+		echo "Erasing package data..."
+		echo ""
+		sleep 1
+
+		sudo rm -rf $(find ~ -iname "*${package}*" 2>/dev/null)
+	fi
 fi
-
 echo "Done!"
 sleep 1
 sudo -k
+
 
