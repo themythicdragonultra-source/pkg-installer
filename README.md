@@ -7,6 +7,8 @@ You can install it with command:
 
 curl -fsSL https://raw.githubusercontent.com/themythicdragonultra-source/pkg-installer/main/install.sh | bash
 
+My channel: t.me/themythicdragonofficial
+
 # What is PKG?
 
 PKG is a smart layer above pacman,yay,flatpak (and snap soon) written in bash (shell). It provides easier package installation and system updating from one single binary in '/usr/local/bin'.
