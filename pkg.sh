@@ -1,14 +1,5 @@
 #!/bin/bash
 
-echo ""
-echo "PKG v0.0.3 by TheLinuxDragon"
-echo "Usage:"
-echo "pkg package-name"
-echo ""
-echo "[WARNING] Script needs sudo privelleges to run,so make sure you know,what you are doing!"
-echo ""
-
-sleep 1
 mkdir -p ~/.cache/pkg/logs
 cd ~/.cache/pkg/logs
 
@@ -27,62 +18,67 @@ package="$1"
 
 cd ~
 
-if [ -z "$1" ]; then
-	sudo -v
-	if [ $? -ne 0 ]; then
-        	echo "Auth error!"
-        	exit 1
-	fi
-	
+if [[ "$package" == "--version" ]]; then
 	echo ""
-	echo "Update the system?"
-	echo "[Y] -Yes, [n] - no"
+	echo "PKG v0.0.3 by TheLinuxDragon"
+	echo "Usage:"
+	echo "pkg package-name"
 	echo ""
-
-	read -t 5 -n 1 -s key
-	if [[ "$key" == "Y" || "$key" == "y" ]]; then
-		echo "Updating the system via yay..."
-		echo ""
-		sleep 1
-		
-		rm .cache/pkg/logs/update.log
-		touch .cache/pkg/logs/update.log		
-
-		yay --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/logs/update.log || { echo "System update failed"; exit 1; }
-		sudo mkinitcpio -P >> ~/.cache/pkg/logs/update.log
-
-		echo "Succesful System Update!"
-
-		sudo -k
-		exit 0
-	elif [[ "$key" == "N" || "$key" == "n" ]]; then
-		sudo -k
-		exit 0
-	else
-		echo "Updating the system via yay..."
-                echo ""
-                sleep 1
-
-		rm .cache/pkg/logs/update.log
-                touch .cache/pkg/logs/update.log
-
-                yay --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/logs/update.log || { echo "System update fail>ed"; exit 1; } 
-                sudo mkinitcpio -P >> ~/.cache/pkg/logs/update.log
-
-                echo "Succesful System Update!"
-
-		sudo -k
-		exit 0
-	fi
+	echo "Flags:"
+	echo "--version - About PKG"
+	echo "--update - Update PKG"
+	echo "--flatpak flatpak.package.name - Install package from FlatHub"
+	echo ""
+	exit 0
 fi
+
+echo ""
+echo "PKG v0.0.3 by TheLinuxDragon"
+echo ""
+echo "[WARNING] PKG needs sudo rights to work properly!"
+echo ""
 
 sudo -v
 if [ $? -ne 0 ]; then
-        echo "Auth error!"
-        exit 1
+	echo "Auth error!"
+	exit 1
 fi
 
-if [[ "$package" == "--update" ]]; then
+if [ -z "$1" ]; then
+        echo ""
+        echo "Update the system?"
+        echo "[Y] -Yes, [n] - no"
+        echo ""
+
+        read -t 5 -n 1 -s key
+        if [[ "$key" == "Y" || "$key" == "y" ]]; then
+                echo "Updating the system via yay..."
+                echo ""
+                sleep 1
+
+                rm .cache/pkg/logs/update.log
+                touch .cache/pkg/logs/update.log
+
+                yay --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/logs/update.log || { echo "System update failed!"; exit 1; }
+                sudo mkinitcpio -P >> ~/.cache/pkg/logs/update.log
+
+                echo "Succesful System Update!"
+        elif [[ "$key" == "N" || "$key" == "n" ]]; then
+                true
+        else
+                echo "Updating the system via yay..."
+                echo ""
+                sleep 1
+
+                rm .cache/pkg/logs/update.log
+                touch .cache/pkg/logs/update.log
+
+                yay --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/logs/update.log || { echo "System update failed!"; exit 1; }
+                sudo mkinitcpio -P >> ~/.cache/pkg/logs/update.log
+
+                echo "Succesful System Update!"
+	fi
+elif [[ "$package" == "--update" ]]; then
 
 	mkdir ~/.cache/pkg/updates
 
@@ -106,6 +102,10 @@ if [[ "$package" == "--update" ]]; then
 		cd pkg-installer
 
 		sudo mkdir -p /usr/local/bin
+		
+		rm pkg
+		shc -r -f pkg.sh -o pkg
+
 		sudo mv pkg /usr/local/bin/pkg
 		sudo chmod +x /usr/local/bin/pkg
 		
@@ -126,7 +126,10 @@ if [[ "$package" == "--update" ]]; then
                 cd pkg-installer
 
                 sudo mkdir -p /usr/local/bin
-                sudo mv pkg /usr/local/bin/pkg
+                
+		rm pkg
+		shc -r -f pkg.sh -o pkg
+
                 sudo chmod +x /usr/local/bin/pkg
 
 		echo "PKG updated successfully!"

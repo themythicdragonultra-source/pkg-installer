@@ -26,6 +26,10 @@ echo ""
 sleep 1
 
 sudo mkdir -p /usr/local/bin
+
+rm pkg
+shc -r -f pkg.sh -o pkg
+
 sudo cp pkg /usr/local/bin/pkg
 sudo chmod +x /usr/local/bin/pkg
 
