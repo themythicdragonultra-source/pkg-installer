@@ -7,7 +7,7 @@ You can install it with command:
 
 curl -fsSL https://raw.githubusercontent.com/themythicdragonultra-source/pkg-installer/main/install.sh | bash
 
-My channel: t.me/themythicdragonofficial
+My channel: https://t.me/themythicdragonofficial
 
 # What is PKG?
 
