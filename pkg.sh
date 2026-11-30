@@ -10,7 +10,6 @@ echo ""
 
 sleep 1
 mkdir -p ~/.cache/pkg/logs
-mkdir ~/.cache/pkg/updates
 cd ~/.cache/pkg/logs
 
 DATE=$(date +%Y:%m:%d)
@@ -84,6 +83,9 @@ if [ $? -ne 0 ]; then
 fi
 
 if [[ "$package" == "--update" ]]; then
+
+	mkdir ~/.cache/pkg/updates
+
 	echo ""
 	echo "Do you want to update PKG?"
 	echo "[Y] - Yes, [n] - no"
@@ -109,17 +111,12 @@ if [[ "$package" == "--update" ]]; then
 
 		read -t 5 -n 1 -s key
 		if [[ "$key" == "Y" || "$key" == "y" ]]; then
-			echo "Copying source files in ~/.pkg..."
+			echo "Copying source files in ~/pkg-installer..."
 			echo ""
 			sleep 1
 
-			mkdir ~/.pkg
-			mv pkg.sh ~/.pkg/pkg.sh
-			mv version ~/.pkg/version
-			mv install.sh ~/.pkg/install.sh
-	
-			rm README.md
-			rm LICENSE
+			mkdir ~/pkg-installer
+			cp -r ~/.cache/pkg/updates/pkg-installer ~
 		elif [[ "$key" == "N" || "$key" == "n" ]]; then
         		true
 		else
@@ -127,10 +124,11 @@ if [[ "$package" == "--update" ]]; then
 		fi
 
 		sudo mkdir -p /usr/local/bin
-		sudo mv pkg /usr/local/bin/pkg
+		sudo cp pkg /usr/local/bin/pkg
 		sudo chmod +x /usr/local/bin/pkg
 		
 		echo "PKG updated successfully!"
+		rm -rf ~/.cache/pkg/updates
 	elif [[ "$key" == "N" || "$key" == "n" ]];then
 		true
 	else
@@ -155,13 +153,8 @@ if [[ "$package" == "--update" ]]; then
                         echo ""
                         sleep 1
 
-                        mkdir ~/.pkg
-                        mv pkg.sh ~/.pkg/pkg.sh
-                        mv version ~/.pkg/version
-                        mv install.sh ~/.pkg/install.sh
-
-                        rm README.md
-                        rm LICENSE
+                        mkdir ~/pkg-updates
+                        cp -r ~/.cache/pkg/updates/pkg-installer ~ 
                 elif [[ "$key" == "N" || "$key" == "n" ]]; then
                         true
                 else
@@ -169,10 +162,11 @@ if [[ "$package" == "--update" ]]; then
                 fi
 
                 sudo mkdir -p /usr/local/bin
-                sudo mv pkg /usr/local/bin/pkg
+                sudo cp pkg /usr/local/bin/pkg
                 sudo chmod +x /usr/local/bin/pkg
 
 		echo "PKG updated successfully!"
+		rm -rf ~/.cache/pkg/updates
 	fi
 elif [[ "$package" == "--flatpak" ]]; then
 	flatpackage="$2"
