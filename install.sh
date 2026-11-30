@@ -31,6 +31,7 @@ sudo chmod +x /usr/local/bin/pkg
 
 echo "Remove source files?"
 echo "[Y] - Yes, [n] -No"
+echo ""
 
 read -t 5 -n 1 -s key < /dev/tty
 if [[ "$key" == "Y" || "$key" == "y" ]]; then
@@ -44,6 +45,7 @@ else
 	rm -rf ~/pkg-installer
 fi
 
+sleep 1
 echo "Finishing..."
 echo ""
 sleep 1
