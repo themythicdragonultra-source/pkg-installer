@@ -11,29 +11,55 @@ for f in "${DATE}"-*.log; do
     num="${num%.log}"
     (( MAX > num )) || MAX=$num
 done
+
 log="${DATE}-$((MAX+1)).log"
 touch $log
 
-package="$1"
+choice="$1"
 
 cd ~
 
-if [[ "$package" == "--version" ]]; then
+if [[ "$choice" == "-V" ]]; then
 	echo ""
-	echo "PKG v0.0.3 by TheLinuxDragon"
-	echo "Usage:"
-	echo "pkg package-name"
-	echo ""
-	echo "Flags:"
-	echo "--version - About PKG"
-	echo "--update - Update PKG"
-	echo "--flatpak flatpak.package.name - Install package from FlatHub"
+	echo "PKG v0.0.4 by TheLinuxDragon"
 	echo ""
 	exit 0
+elif [[ "$choice" == "--clean" ]]; then
+	echo ""
+	echo "Do you want to clean PKG cache?"
+	echo "[Y] - Yes, [n] - no"
+	echo ""
+
+	read -t 5 -n 1 -s key
+	if [[ "$key" == "Y" || "$key" == "y" ]]; then
+		echo "Cleaning cache..."
+		echo ""
+		sleep 1
+
+		rm -rf ~/.cache/pkg
+
+		echo "Done!"
+		echo ""
+
+		exit 0
+	elif [[ "$key" == "N" || "$key" == "n" ]]; then
+		exit 0
+	else
+		echo "Cleaning cache..."
+		echo ""
+		sleep 1
+
+		rm -rf ~/.cache/pkg
+
+		echo "Done!"
+		echo ""
+
+		exit 0
+	fi
 fi
 
 echo ""
-echo "PKG v0.0.3 by TheLinuxDragon"
+echo "PKG v0.0.4 by TheLinuxDragon"
 echo ""
 echo "[WARNING] PKG needs sudo rights to work properly!"
 echo ""
@@ -45,7 +71,7 @@ if [ $? -ne 0 ]; then
 fi
 
 if [ -z "$1" ]; then
-        echo ""
+	echo ""
         echo "Update the system?"
         echo "[Y] -Yes, [n] - no"
         echo ""
@@ -78,7 +104,7 @@ if [ -z "$1" ]; then
 
                 echo "Succesful System Update!"
 	fi
-elif [[ "$package" == "--update" ]]; then
+elif [[ "$choice" == "-U" ]]; then
 
 	mkdir ~/.cache/pkg/updates
 
@@ -135,7 +161,7 @@ elif [[ "$package" == "--update" ]]; then
 		echo "PKG updated successfully!"
 		rm -rf ~/.cache/pkg/updates
 	fi
-elif [[ "$package" == "--flatpak" ]]; then
+elif [[ "$choice" == "-F" ]]; then
 	flatpackage="$2"
 
 	sleep 1
@@ -150,7 +176,7 @@ elif [[ "$package" == "--flatpak" ]]; then
 		echo ""
 		sleep 1
 
-		flatpak install -y --noninteractive flathub $flatpackage >> ~/.cache/pkg/$log || { echo "Installation failed"; exit 1; }
+		flatpak install -y --noninteractive flathub $flatpackage >> ~/.cache/pkg/logs/$log || { echo "Installation failed"; exit 1; }
 		
 		echo "Do you want to give $flatpackage permissions to secrets (kdewallet/gnome keyring)?"
 		echo "[N] - No, [y] - yes"
@@ -198,9 +224,57 @@ elif [[ "$package" == "--flatpak" ]]; then
 		echo ""
 		sleep 1
 
-		flatpak remove -y --noninteractive $flatpackage >> ~/.cache/pkg/$log || { echo "Uninstallation failed"; exit 1; }
+		flatpak remove -y --noninteractive $flatpackage >> ~/.cache/pkg/logs/$log || { echo "Uninstallation failed"; exit 1; }
 	fi
-else
+elif [[ "$choice" == "-S" ]]; then
+	snappackage="$2"
+
+	sleep 1
+	echo ""
+	echo "What do you want to do with $snappackage?"
+	echo "[1] - Install, [2] - Remove"
+	echo ""
+
+	read -t 5 -n 1 -s key
+	if [[ "$key" == "1" ]]; then
+		echo "Installing $snappackage via snap..."
+		echo ""
+		sleep 1
+
+		sudo snap install $snappackage >> ~/.cache/pkg/logs/$log || { echo "Installation failed"; exit 1; }
+	elif [[ "$key" == "2" ]]; then
+		echo "Removing $snappackage..."
+		echo ""
+		sleep 1
+
+		sudo snap remove $snappackage >> ~/.cache/pkg/logs/$log || { echo "Uninstallation failed"; exit 1; }
+		
+		echo "Erasing package data..."
+		echo ""
+		sleep 1
+
+		sudo rm -rf $(find ~ -iname "*${snappackage}*" 2>/dev/null)
+		
+		echo "Clean package snapshots? (affects all snap packages)"
+		echo "[N] - No, [y] - Yes"
+		echo ""
+
+		read -t 5 -n 1 -s key
+		if [[ "$key" == "Y" || "$key" == "y" ]]; then
+			echo "Deleting /var/lib/snapd/snapshots..."
+			echo ""
+			sleep 1
+			
+			sudo rm -rf /var/lib/snapd/snapshots
+		elif [[ "$key" == "N" || "$key" == "n" ]]; then
+			true
+		else
+			true
+		fi	
+	fi
+elif [[ "$choice" == "-Y" ]]; then
+	package="$2"
+
 	sleep 1
 	echo ""
 	echo "What do you want to do with $package?"
@@ -209,13 +283,12 @@ else
 
 	read -t 5 -n 1 -s key
 	if [[ "$key" == "1" ]]; then
-		echo "Installing $package with yay..."
+		echo "Installing $package via yay..."
 		echo ""
 		sleep 1
 
-		yay -S $package --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/$log || { echo "Uninstallation failed"; exit 1; }
+		yay -S $package --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/logs/$log || { echo "Installation failed"; exit 1; }
 	
-		echo ""
 		echo "Clear yay cache?"
 		echo "[Y] - clear [n] - keep"
 		echo ""
@@ -234,7 +307,7 @@ else
 		sleep 1
 
 		if pacman -Qq $package &>/dev/null; then
-		yay -Rns $package --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/$log || { echo "Uninstallation failed"; exit 1; }
+		yay -Rns $package --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> ~/.cache/pkg/logs/$log || { echo "Uninstallation failed"; exit 1; }
 		fi
 
 		echo "Erasing package data..."
@@ -243,9 +316,23 @@ else
 
 		sudo rm -rf $(find ~ -iname "*${package}*" 2>/dev/null)
 	fi
+else
+	echo ""
+        echo "PKG v0.0.4 by TheLinuxDragon"
+        echo "Usage:"
+        echo "pkg Flag package-name"
+        echo "" 
+        echo "Flags:"
+        echo "-V - PKG version"
+        echo "-U - Update PKG"
+        echo "-Y - Install package (via yay)"
+        echo "-F - Install package from FlatHub"
+	echo "-S - Install package via snap"
+	echo "--clean - Cleans PKG cache"
+
+	sudo -k
+	exit 1
 fi
 echo "Done!"
 sleep 1
 sudo -k
-
-

@@ -20,6 +20,7 @@ cd ~
 git clone https://github.com/themythicdragonultra-source/pkg-installer
 cd pkg-installer
 
+echo ""
 echo "Installing binaries..."
 echo "[WARNING] Script will need sudo rights to install binaries in /usr/local/bin!"
 echo ""
@@ -33,6 +34,7 @@ shc -r -f pkg.sh -o pkg
 sudo cp pkg /usr/local/bin/pkg
 sudo chmod +x /usr/local/bin/pkg
 
+echo ""
 echo "Remove source files?"
 echo "[Y] - Yes, [n] -No"
 echo ""
