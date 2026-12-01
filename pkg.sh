@@ -131,10 +131,11 @@ elif [[ "$choice" == "-U" ]]; then
 		
 		rm pkg
 		shc -r -f pkg.sh -o pkg
-
+	
 		sudo mv pkg /usr/local/bin/pkg
 		sudo chmod +x /usr/local/bin/pkg
-		
+
+		echo ""		
 		echo "PKG updated successfully!"
 		rm -rf ~/.cache/pkg/updates
 	elif [[ "$key" == "N" || "$key" == "n" ]];then
@@ -155,9 +156,11 @@ elif [[ "$choice" == "-U" ]]; then
                 
 		rm pkg
 		shc -r -f pkg.sh -o pkg
-
+		
+		sudo mv pkg /usr/local/bin/pkg
                 sudo chmod +x /usr/local/bin/pkg
 
+		echo ""
 		echo "PKG updated successfully!"
 		rm -rf ~/.cache/pkg/updates
 	fi
