@@ -21,8 +21,42 @@ git clone https://github.com/themythicdragonultra-source/pkg-installer
 cd pkg-installer
 
 echo ""
-echo "Installing binaries..."
-echo "[WARNING] Script will need sudo rights to install binaries in /usr/local/bin!"
+echo "[WARNING] Script will need sudo rights to install pkg at its dependencies!"
+echo ""
+sleep 1
+
+if pacman -Qq shc base-devel yay &>/dev/null; then
+	true
+else
+	echo "Installing shc..."
+	echo ""
+	sleep 1
+
+	sudo pacman -S shc >> /dev/null || { echo "Shc installation failed"; exit 1; }
+
+	echo "Installing base-devel..."
+	echo ""
+	sleep 1
+
+	sudo pacman -S base-devel >> /dev/null || { echo "Base-devel installation failed"; exit 1; }
+
+	echo "Installing yay..."
+	echo ""
+	sleep 1
+	
+	cd ~
+	git clone https://aur.archlinux.org/yay.git
+	cd yay
+	makepkg -si >> /dev/null || { echo "Yay installation failed"; exit 1; }
+	cd pkg-installer
+
+	echo ""
+fi
+
+sleep 1
+echo "Sources are ready"
+echo ""
+echo "Compiling PKG..."
 echo ""
 sleep 1
 
@@ -31,10 +65,13 @@ sudo mkdir -p /usr/local/bin
 rm pkg
 shc -r -f pkg.sh -o pkg
 
+echo "Installing PKG..."
+echo ""
+sleep 1
+
 sudo cp pkg /usr/local/bin/pkg
 sudo chmod +x /usr/local/bin/pkg
 
-echo ""
 echo "Remove source files?"
 echo "[Y] - Yes, [n] -No"
 echo ""
