@@ -1,6 +1,6 @@
 # pkg-installer
 My installer 'pkg' written on bash.
-Works only on Arch Linux with base-devel,git,yay (for now)!
+Works only on Arch Linux with base-devel,git,yay and shc (for now)!
 
 
 You can install it with command:
@@ -11,11 +11,11 @@ My channel: https://t.me/themythicdragonofficial
 
 # What is PKG?
 
-PKG is a smart layer above pacman,yay,flatpak (and snap soon) written in bash (shell). It provides easier package installation and system updating from one single binary in '/usr/local/bin'.
+PKG is a smart layer above pacman,yay,flatpak and snap,written in bash (shell). It provides easier package installation and system updating from one single binary in '/usr/local/bin'.
 
 # How it works?
 
-PKG check for unique actions (like --updates),then gets package name and quietly installs it,writing process in '/home/(your user)/.cache/pkg/logs' in 'yyyy:mm:dd:num.log' and system updates in '/home/(your user)/.cache/pkg/logs/update.log'.
+PKG check for unique actions (like -Y),then gets package name and quietly installs it,writing process in '/home/(your user)/.cache/pkg/logs' in 'yyyy:mm:dd:num.log' and system updates in '/home/(your user)/.cache/pkg/logs/update.log'.
 When updating it clones the repository and swaps the binary (pkg) in '/usr/local/bin'.
 
 # Is it safe?
