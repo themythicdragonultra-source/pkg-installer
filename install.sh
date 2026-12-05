@@ -17,7 +17,13 @@ echo ""
 sleep 1
 
 cd ~
+
+if find ~ pkg-installer &>/dev/null; then
+	true
+else
 git clone https://github.com/themythicdragonultra-source/pkg-installer
+fi
+
 cd pkg-installer
 
 echo ""
@@ -28,12 +34,6 @@ sleep 1
 if pacman -Qq shc base-devel yay &>/dev/null; then
 	true
 else
-	echo "Installing shc..."
-	echo ""
-	sleep 1
-
-	sudo pacman -S shc >> /dev/null || { echo "Shc installation failed"; exit 1; }
-
 	echo "Installing base-devel..."
 	echo ""
 	sleep 1
@@ -45,12 +45,22 @@ else
 	sleep 1
 	
 	cd ~
+
+	if find ~ yay &>/dev/null; then
+		true
+	else
 	git clone https://aur.archlinux.org/yay.git
+	fi
+
 	cd yay
-	makepkg -si >> /dev/null || { echo "Yay installation failed"; exit 1; }
+	makepkg -si
 	cd pkg-installer
 
+	echo "Installing shc..."
 	echo ""
+	sleep 1
+
+	yay -S shc >> /dev/null || { echo "Shc installation failed"; exit 1; }
 fi
 
 sleep 1
@@ -63,6 +73,8 @@ sleep 1
 sudo mkdir -p /usr/local/bin
 
 rm pkg
+sudo rm /usr/local/bin/pkg
+
 shc -r -f pkg.sh -o pkg
 
 echo "Installing PKG..."
