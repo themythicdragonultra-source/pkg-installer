@@ -49,12 +49,8 @@ else
 	if find ~ yay &>/dev/null; then
 		true
 	else
-	git clone https://aur.archlinux.org/yay.git
+		echo "Yay is not installed! Install yay and run this command again"; exit 1
 	fi
-
-	cd yay
-	makepkg -si
-	cd ~/pkg-installer
 
 	echo "Installing shc..."
 	echo ""
