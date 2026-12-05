@@ -40,17 +40,18 @@ else
 
 	sudo pacman -S base-devel --noconfirm >> /dev/null || { echo "Base-devel installation failed"; exit 1; }
 
-	if find ~ yay &>/dev/null; then
+	if pacman -Qq yay &>/dev/null; then
 		true
 	else
-		echo "Yay is not installed! Install yay and run this command again"; exit 1
+		echo "Yay is not installed! Install yay and run this command again"
+		exit 1
 	fi
 
 	echo "Installing shc..."
 	echo ""
 	sleep 1
 
-	yay -S shc --noconfirm >> /dev/null || { echo "Shc installation failed"; exit 1; }
+	yay -S shc --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> /dev/null || { echo "Shc installation failed"; exit 1; }
 fi
 
 sleep 1
