@@ -38,13 +38,7 @@ else
 	echo ""
 	sleep 1
 
-	sudo pacman -S base-devel >> /dev/null || { echo "Base-devel installation failed"; exit 1; }
-
-	echo "Installing yay..."
-	echo ""
-	sleep 1
-	
-	cd ~
+	sudo pacman -S base-devel --noconfirm >> /dev/null || { echo "Base-devel installation failed"; exit 1; }
 
 	if find ~ yay &>/dev/null; then
 		true
@@ -56,7 +50,7 @@ else
 	echo ""
 	sleep 1
 
-	yay -S shc >> /dev/null || { echo "Shc installation failed"; exit 1; }
+	yay -S shc --noconfirm >> /dev/null || { echo "Shc installation failed"; exit 1; }
 fi
 
 sleep 1
