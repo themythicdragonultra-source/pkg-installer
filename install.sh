@@ -54,7 +54,7 @@ else
 
 	cd yay
 	makepkg -si
-	cd pkg-installer
+	cd ~/pkg-installer
 
 	echo "Installing shc..."
 	echo ""
