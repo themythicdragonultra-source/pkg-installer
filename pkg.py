@@ -260,6 +260,7 @@ def updatepkg():
     writelog(text="Clearing cache...")
 
     subprocess.run("rm -rf cache >> /dev/null", shell=True)
+    subprocess.run("rm logs >> /dev/null", shell=True)
     subprocess.run("rm -rf ~/.cache/pkg >> /dev/null", shell=True)
     subprocess.run("mkdir -p cache/logs >> /dev/null", shell=True)
     subprocess.run("ln -s cache/logs ~/.pkg >> /dev/null", shell=True)
