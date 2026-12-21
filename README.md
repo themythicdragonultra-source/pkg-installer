@@ -11,6 +11,7 @@ My channel: https://t.me/themythicdragonofficial
 # What is PKG?
 
 PKG is a smart layer above pacman,yay,flatpak and snap,written in python. It provides easier package installation and system updating from one single binary in '~/.local/bin'.
+
 PKG also creates its own working place (and storage), located in '~/.pkg'
 
 # How it works?
