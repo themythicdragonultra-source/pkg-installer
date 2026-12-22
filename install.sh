@@ -1,16 +1,16 @@
 #!/bin/bash
 
-# PKG universal install script
+# PKG install script
 # Current version: 1.0.0
 # Works on Arch Linux only!
 
 echo ""
-echo "PKG universal install script by TheLinuxDragon"
+echo "PKG install script by TheLinuxDragon"
 echo ""
 
 if [ -e /usr/local/bin/pkg ]; then
 	
-	echo "Found binary '/usr/local/bin/pkg'. Did you install PKG earlier?"
+	echo "Found binary '/usr/local/bin/pkg'. Did you install PKG earlier (older versions needs to be removed)?"
 	echo "[y] - Yes, [n] - No"
 
 	read -t 5 -n 1 -s key < /dev/tty
@@ -56,80 +56,33 @@ elif [ -e ~/.local/bin/pkg ]; then
 
 fi
 
-mkdir /tmp/.installpkg
-touch /tmp/installog
+mkdir /tmp/.pkg
+cd /tmp/.pkg
 
-cd /tmp/.installpkg
+echo "PKG needs: yay, snap, flatpak, base-devel, git and nuitka to run or be built!"
+echo "Ensure that they are installed!"
+echo ""
 
-if pacman -Qq base-devel; then
+echo "Do you want to continue?"
+echo "[Y] - Yes,all dependencies are ready, [n] - No"
+echo ""
 
-	true
+read -t 5 -n 1 -s key < /dev/tty
 
-else
-
-	echo "Installing base-devel..."
-	echo ""
-
-	sudo pacman -S base-devel git --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> installog
-
-fi
-
-if pacman -Qq yay; then
+if [[ "$key" == "Y" || "$key" == "y" ]]; then
 
 	true
 
-else
+elif [[ "$key" == "N" || "$key" == "n" ]]; then
 
-	echo "Installing yay..."
+	echo "Exiting..."
 	echo ""
 
-	git clone https://aur.archlinux.org/yay.git >> installog
+	exit 1
 
-	cd yay
-	makepkg -si --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> installog
-
-fi
-
-if pacman -Qq snapd; then
+else
 
 	true
-
-else
-
-	echo "Installing snap..."
-	echo ""
-
-	sudo pacman -S snapd --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> installog
-	
-	sudo systemctl enable --now snapd >> installog
-	sudo ln -s /var/lib/snapd/snap /
-
-fi
-
-if pacman -Qq flatpak; then
-
-	true
-
-else
-
-	echo "Installing flatpak..."
-	echo ""
-
-	sudo pacman -S flatpak --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> installog
-	sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-
-fi
-
-if pacman -Qq nuitka; then
-
-	true
-
-else
-
-	echo "Installing nuitka (this is gonna take a while)..."
-	echo ""
-
-	yay -S nuitka --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> installog
 
 fi
 
@@ -149,19 +102,27 @@ else
 
 fi
 
+if [ -e /tmp/.pkg/pkg-installer ]; then
+
+	rm -rf pkg-installer
+
+else
+
+	true
+
+fi
+
+echo "Building PKG..."
+echo ""
+
 git clone https://github.com/themythicdragonultra-source/pkg-installer
 python -m nuitka --onefile --output-filename=~/.local/bin/pkg pkg-installer/pkg.py --remove-output
-
-echo ""
-echo "Copying log..."
-echo ""
-
-mv installog ~/.pkg-instal-log
 
 echo "Clearing cache..."
 echo ""
 
-sleep 1
+cd ~
+rm -rf /tmp/.pkg
 
 echo "Done!"
 echo ""
