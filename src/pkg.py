@@ -264,7 +264,7 @@ def updatepkg():
     subprocess.run("rm -rf ~/.cache/pkg >> /dev/null", shell=True)
     subprocess.run("mkdir -p cache/logs >> /dev/null", shell=True)
     subprocess.run("ln -s cache/logs ~/.pkg >> /dev/null", shell=True)
-    subprocess.run("ln -s cache ~/.cache/pkg >> /dev/null", shell=True)
+    subprocess.run("ln -s ./cache ~/.cache/pkg >> /dev/null", shell=True)
     subprocess.run("rm pkglist >> /dev/null", shell=True)
     subprocess.run("touch pkglist >> /dev/null", shell=True)
     subprocess.run("rm packages/pkg >> /dev/null", shell=True)
@@ -414,7 +414,7 @@ def pkg(pkglist, mode):
             f"Found orphan packages:\n{pkglist.uns}\n\nMaybe,you want to add flag after 'add'?\n"
         )
 
-    print(f"[WARNING] PKG needs sudo priveleges to run!\n")
+    print(f"[WARNING] PKG needs sudo privelleges to install packages!\n")
     subprocess.run("sudo -v", shell=True, check=True)
 
     if mode == "add":
@@ -589,6 +589,8 @@ def systemupdate():
 
     print(f"Updating Flatpak packages...\n")
     writelog(text="Updating Flatpak packages...")
+lat = 37.77
+lon = -122.42
 
     subprocess.run(f"flatpak update -y --noninteractive >> logs/{log}",shell=True,capture_output=True,check=True)
 
