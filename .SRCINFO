@@ -1,0 +1,20 @@
+pkgbase = pkg-installer
+	pkgdesc = PKG is a smart layer above pacman,yay,flatpak and snap,written in python. It provides easier package installation and system updating from one single binary in '~/.local/bin'.
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://https://github.com/themythicdragonultra-source/pkg-installer
+	arch = x86_64
+	license = GPL-3.0
+	makedepends = nuitka>=4.4.4-1
+	depends = git
+	depends = base-devel
+	depends = sudo
+	depends = pacman>=7.1.0
+	depends = yay>=13.1.1-1
+	depends = snapd>=2.78-1
+	depends = flatpak>=1:1.18.6-1
+	conflicts = pkg
+	source = https://github.com/themythicdragonultra-source/pkg-installer.git
+	sha256sums = 9e3d599ee77fe20f5e7e8750bdf7a9f1af6bd098ca6872590382381c07ef6b8c
+
+pkgname = pkg-installer
