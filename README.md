@@ -14,7 +14,7 @@ or:
 4. cd ~
 5. rm -rf ~/.pkg-installer
 
-(later)
+(later):
 
 yay -S pkg-installer / paru -S pkg-installer
 
