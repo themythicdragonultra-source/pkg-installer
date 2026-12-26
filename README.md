@@ -6,6 +6,18 @@ You can install it with command:
 
 curl -fsSL https://raw.githubusercontent.com/themythicdragonultra-source/pkg-installer/main/install.sh | bash
 
+or: 
+
+1. git clone https://github.com/themythicdragonultra-source/pkg-installer
+2. cd pkg-installer
+3. makepkg -si
+4. cd ~
+5. rm -rf ~/.pkg-installer
+
+(later)
+
+yay -S pkg-installer / paru -S pkg-installer
+
 My channel: https://t.me/themythicdragonofficial
 
 # What is PKG?
