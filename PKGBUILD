@@ -17,7 +17,7 @@ depends=(
 	'flatpak>=1:1.18.6-1'
 )
 makedepends=('nuitka>=4.4.4-1')
-sha256sums=('9e3d599ee77fe20f5e7e8750bdf7a9f1af6bd098ca6872590382381c07ef6b8c')
+sha256sums=('1e9d8bbb29289263b8bd83165d7887c9b1aa0f08456c2b16d35ff0ea03e60b48')
 source=("https://github.com/themythicdragonultra-source/pkg-installer.git")
 build() {
 	python -m nuitka --onefile --output-filename="$srcdir/pkg" "$srcdir/pkg.py" --remove-output
