@@ -589,8 +589,6 @@ def systemupdate():
 
     print(f"Updating Flatpak packages...\n")
     writelog(text="Updating Flatpak packages...")
-lat = 37.77
-lon = -122.42
 
     subprocess.run(f"flatpak update -y --noninteractive >> logs/{log}",shell=True,capture_output=True,check=True)
 
