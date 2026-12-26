@@ -1,6 +1,6 @@
 #!/usr/bin/env python3.14
 
-# PKG installer v1.0.0 by TheLinuxDragon
+# PKG installer v1.0.1 by TheLinuxDragon
 # PKG is licensed under GPL v3.0. All rights reserved.
 
 # Official repository:
@@ -56,7 +56,7 @@ def checkstorage():
         subprocess.run("mkdir ~/.pkg/bin ~/.pkg/cache ~/.pkg/config ~/.pkg/git ~/.pkg/packages >> /dev/null", shell=True)
         subprocess.run("touch ~/.pkg/pkglist >> /dev/null", shell=True)
         subprocess.run("touch ~/.pkg/packages/pkg >> /dev/null", shell=True)
-        subprocess.run("echo PKG v1.0.0 by TheLinuxDragon >> ~/.pkg/packages/pkg", shell=True)
+        subprocess.run("echo PKG v1.0.1 by TheLinuxDragon >> ~/.pkg/packages/pkg", shell=True)
         subprocess.run("echo pkg >> ~/.pkg/pkglist", shell=True)
         subprocess.run("touch ~/.pkg/config/pkg.conf >> /dev/null", shell=True)
         subprocess.run("ln -s /usr/bin ~/.pkg/bin/bin >> /dev/null", shell=True)
@@ -241,18 +241,15 @@ def updatepkg():
     print(f"Building PKG...\n")
     writelog(text="Building PKG...")
 
-    result = subprocess.run("python -m nuitka --onefile --output-filename=bin/user/pkg git/pkg-installer/pkg.py --remove-output",
-        shell=True,capture_output=True,check=True)
+    os.chdir("git/pkg-installer")
+    result = subprocess.run("makepkg -si", shell=True, capture_output=True, check=True)
 
     writelog(text="Stdout:")
     writelog(text=result.stdout)
     writelog(text="Stderr:")
     writelog(text=result.stderr)
 
-    subprocess.run("chmod +x bin/user/pkg >> /dev/null", shell=True)
-
-    print(f"Copying files...\n")
-    writelog(text="Copying files...")
+    os.chdir(os.path.expanduser("~/.pkg"))
 
     subprocess.run("cp git/pkg-installer/version version >> /dev/null", shell=True)
 
@@ -648,7 +645,7 @@ def choose():
 
     if sys.argv[1] == "-V" or sys.argv[1] == "-v":
 
-        print(f"\nPKG v1.0.0 by TheLinuxDragon")
+        print(f"\nPKG v1.0.1 by TheLinuxDragon")
         print(f"\nOfficial repository: https://github.com/themythicdragonultra-source/pkg-installer")
 
         writelog(text="Version displayed successfully. Starting printusage...")
