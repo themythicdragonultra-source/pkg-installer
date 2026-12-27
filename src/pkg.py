@@ -217,7 +217,7 @@ def getupdates():
         print(f"\nWould you like to update PKG?")
         print(f"[Y] -Yes, [n] - No\n")
 
-        choice = input(f"Enter your choice: \n")
+        choice = input(f"Enter your choice: ")
         if choice == "Y" or choice == "y" or choice == "":
 
             anwser = f"Anwser is: {choice}"
@@ -234,7 +234,7 @@ def getupdates():
 
 def updatepkg():
 
-    print(f"Updating PKG...\n")
+    print(f"\nUpdating PKG...\n")
     writelog(text="Updating PKG...")
 
     print(f"Deleting ~/.pkg/git/pkg-installer...\n")
@@ -259,15 +259,12 @@ def updatepkg():
 
     subprocess.run("cp git/pkg-installer/version version >> /dev/null", shell=True)
 
-    print(f"Clearing cache...\n")
+    print(f"\nClearing cache...\n")
     writelog(text="Clearing cache...")
 
-    subprocess.run("rm -rf cache >> /dev/null", shell=True)
-    subprocess.run("rm logs >> /dev/null", shell=True)
     subprocess.run("rm -rf ~/.cache/pkg >> /dev/null", shell=True)
     subprocess.run("rm -rf pkg >> /dev/null", shell=True)
     subprocess.run("mkdir -p cache/logs >> /dev/null", shell=True)
-    subprocess.run("ln -s cache/logs ~/.pkg >> /dev/null", shell=True)
     subprocess.run("ln -s ./cache ~/.cache/pkg >> /dev/null", shell=True)
     subprocess.run("ln -s /usr/bin/pkg pkg >> /dev/null", shell=True)
     subprocess.run("rm pkglist >> /dev/null", shell=True)
