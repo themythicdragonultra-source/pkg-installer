@@ -242,7 +242,7 @@ def updatepkg():
     writelog(text="Building PKG...")
 
     os.chdir("git/pkg-installer")
-    result = subprocess.run("makepkg -si", shell=True, capture_output=True, check=True)
+    result = subprocess.run("makepkg -si --noconfirm", shell=True, capture_output=True, check=True)
 
     writelog(text="Stdout:")
     writelog(text=result.stdout)
