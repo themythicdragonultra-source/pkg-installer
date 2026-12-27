@@ -252,12 +252,8 @@ def updatepkg():
     writelog(text="Building PKG...")
 
     os.chdir("git/pkg-installer")
-    result = subprocess.run("makepkg -si --noconfirm", shell=True, capture_output=True, check=True)
 
-    writelog(text="Stdout:")
-    writelog(text=result.stdout)
-    writelog(text="Stderr:")
-    writelog(text=result.stderr)
+    subprocess.run("makepkg -si --noconfirm", shell=True, capture_output=True, check=True)
 
     os.chdir(os.path.expanduser("~/.pkg"))
 
@@ -273,7 +269,7 @@ def updatepkg():
     subprocess.run("mkdir -p cache/logs >> /dev/null", shell=True)
     subprocess.run("ln -s cache/logs ~/.pkg >> /dev/null", shell=True)
     subprocess.run("ln -s ./cache ~/.cache/pkg >> /dev/null", shell=True)
-    subprocess.run("ln -s /usr/bin/pkg ~/.pkg/pkg >> /dev/null", shell=True)
+    subprocess.run("ln -s /usr/bin/pkg pkg >> /dev/null", shell=True)
     subprocess.run("rm pkglist >> /dev/null", shell=True)
     subprocess.run("touch pkglist >> /dev/null", shell=True)
     subprocess.run("rm packages/pkg-installer >> /dev/null", shell=True)
