@@ -1,6 +1,6 @@
 #!/usr/bin/env python3.14
 
-# PKG installer v1.0.1 by TheLinuxDragon
+# PKG installer v1.0.2 by TheLinuxDragon
 # PKG is licensed under GPL v3.0. All rights reserved.
 
 # Official repository:
@@ -56,7 +56,7 @@ def checkstorage():
         subprocess.run("mkdir ~/.pkg/bin ~/.pkg/cache ~/.pkg/config ~/.pkg/git ~/.pkg/packages >> /dev/null", shell=True)
         subprocess.run("touch ~/.pkg/pkglist >> /dev/null", shell=True)
         subprocess.run("touch ~/.pkg/packages/pkg-installer >> /dev/null", shell=True)
-        subprocess.run("echo pkg-installer 1.0.1-1 >> ~/.pkg/packages/pkg-installer", shell=True)
+        subprocess.run("echo pkg-installer 1.0.2-1 >> ~/.pkg/packages/pkg-installer", shell=True)
         subprocess.run("echo pkg-installer >> ~/.pkg/pkglist", shell=True)
         subprocess.run("touch ~/.pkg/config/pkg.conf >> /dev/null", shell=True)
         subprocess.run("ln -s /usr/bin ~/.pkg/bin/bin >> /dev/null", shell=True)
@@ -577,7 +577,7 @@ def systemupdate():
 
     writelog(text="Updating packages in Arch repos...")
 
-    subprocess.run(r"yay --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' >> logs/{log}",shell=True,capture_output=True,check=True)
+    subprocess.run(fr"yay --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' >> logs/{log}",shell=True,capture_output=True,check=True)
 
     print(f"Updating snap packages...\n")
     writelog(text="Updating snap packages...")
@@ -645,7 +645,7 @@ def choose():
 
     if sys.argv[1] == "-V" or sys.argv[1] == "-v":
 
-        print(f"\nPKG v1.0.1 by TheLinuxDragon")
+        print(f"\nPKG v1.0.2 by TheLinuxDragon")
         print(f"\nOfficial repository: https://github.com/themythicdragonultra-source/pkg-installer")
 
         writelog(text="Version displayed successfully. Starting printusage...")
