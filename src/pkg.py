@@ -73,7 +73,7 @@ def checkstorage():
         subprocess.run("rm -rf ~/.local/bin/bin >> /dev/null", shell=True)
         subprocess.run("ln -s ~/.pkg/cache ~/.cache/pkg >> /dev/null", shell=True)
         subprocess.run("ln -s ~/.pkg/config ~/.config/pkg >> /dev/null", shell=True)
-        subprocess.run("ln -s /usr/bin/pkg ~/.pkg/pkg", shell=True)
+        subprocess.run("ln -s /usr/bin/pkg ~/.pkg/pkg >> /dev/null", shell=True)
 
 def preparelogs():
 
@@ -269,9 +269,11 @@ def updatepkg():
     subprocess.run("rm -rf cache >> /dev/null", shell=True)
     subprocess.run("rm logs >> /dev/null", shell=True)
     subprocess.run("rm -rf ~/.cache/pkg >> /dev/null", shell=True)
+    subprocess.run("rm -rf pkg >> /dev/null", shell=True)
     subprocess.run("mkdir -p cache/logs >> /dev/null", shell=True)
     subprocess.run("ln -s cache/logs ~/.pkg >> /dev/null", shell=True)
     subprocess.run("ln -s ./cache ~/.cache/pkg >> /dev/null", shell=True)
+    subprocess.run("ln -s /usr/bin/pkg ~/.pkg/pkg >> /dev/null", shell=True)
     subprocess.run("rm pkglist >> /dev/null", shell=True)
     subprocess.run("touch pkglist >> /dev/null", shell=True)
     subprocess.run("rm packages/pkg-installer >> /dev/null", shell=True)
