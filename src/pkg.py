@@ -1,6 +1,6 @@
 #!/usr/bin/env python3.14
 
-# PKG installer v1.0.2 by TheLinuxDragon
+# PKG installer v1.0.3 by TheLinuxDragon
 # PKG is licensed under GPL v3.0. All rights reserved.
 
 # Official repository:
@@ -73,6 +73,7 @@ def checkstorage():
         subprocess.run("rm -rf ~/.local/bin/bin >> /dev/null", shell=True)
         subprocess.run("ln -s ~/.pkg/cache ~/.cache/pkg >> /dev/null", shell=True)
         subprocess.run("ln -s ~/.pkg/config ~/.config/pkg >> /dev/null", shell=True)
+        subprocess.run("ln -s /usr/bin/pkg ~/.pkg/pkg", shell=True)
 
 def preparelogs():
 
@@ -83,7 +84,20 @@ def preparelogs():
 
     for file in files:
         if file.endswith(".log"):
-            num = int(file[-5:-4])
+
+            numstr = ""
+
+            for i in file[11:]:
+
+                if i == ".":
+
+                    break
+
+                else:
+
+                    numstr = numstr + i
+
+            num = int(numstr)
 
             if num > pastnum:
                 biggest = num + 1
@@ -103,7 +117,6 @@ def writelog(text):
 
     subprocess.run(f"echo {text} >> cache/logs/{log}", shell=True)
     subprocess.run(f"echo '' >> cache/logs/{log}", shell=True)
-
 
 def preparepackages():
 
@@ -191,9 +204,6 @@ def getupdates():
     secondresult = subprocess.run("curl -fsSL https://raw.githubusercontent.com/themythicdragonultra-source/pkg-installer/main/version | cat"
     , shell=True, capture_output=True, check=True)
     remoteversion = secondresult.stdout
-
-    # print(localversion)
-    # print(remoteversion)
 
     writelog(text="Local version:")
     writelog(text=localversion)
@@ -602,7 +612,7 @@ def systemupdate():
     writelog(text="Running grub-mkconfig...")
 
     isgrubinstalled = False
-    result = os.listdir("/etc/default")
+    result = os.listdir("/boot")
 
     for i in result:
         if i == "grub":
@@ -631,7 +641,6 @@ def systemupdate():
     print(f"[Y/n]\n")
 
     choice = input("Your choice: ")
-    print("")
 
     if choice == "Y" or choice == "y":
         writelog(text="Rebooting...")
@@ -645,7 +654,7 @@ def choose():
 
     if sys.argv[1] == "-V" or sys.argv[1] == "-v":
 
-        print(f"\nPKG v1.0.2 by TheLinuxDragon")
+        print(f"\nPKG v1.0.3 by TheLinuxDragon")
         print(f"\nOfficial repository: https://github.com/themythicdragonultra-source/pkg-installer")
 
         writelog(text="Version displayed successfully. Starting printusage...")

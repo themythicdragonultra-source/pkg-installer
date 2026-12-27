@@ -1,6 +1,6 @@
 # Maintainer: themythicdragonultra-source
 pkgname=pkg-installer
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="PKG is a smart layer above pacman,yay,flatpak and snap,written in python. It provides easier package installation and system updating from one single binary in '~/.local/bin'."
 arch=('x86_64')
