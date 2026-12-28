@@ -5,6 +5,30 @@
 # Works on Arch Linux only!
 
 echo ""
+echo "Right now this installation method is abandoned. Install it with makepkg if you are on Arch, or leave. Continuing is probably a bad idea"
+echo ""
+
+echo "Do you want to continue?"
+echo "[y] - Yes, [N] - No"
+echo ""
+
+if [[ "$key" == "Y" || "$key" == "y" ]]; then
+
+	true
+
+elif [[ "$key" == "N" || "$key" == "n" ]]; then
+
+	echo "Exiting..."
+	echo ""
+
+	exit 1
+
+else
+
+	echo "Exiting..."
+	echo ""
+
+echo ""
 echo "PKG install script by TheLinuxDragon"
 echo ""
 
