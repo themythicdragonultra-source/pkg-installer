@@ -1,6 +1,6 @@
 # pkg-installer
 My installer 'pkg' written in python.
-Works only on Arch Linux with base-devel,git,yay,snap,flatpak,python 3.14 and nuitka (python module)!
+Works only on Arch Linux with base-devel and git!
 
 You can install it with command:
 
