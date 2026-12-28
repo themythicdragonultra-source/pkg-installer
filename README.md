@@ -2,11 +2,7 @@
 My installer 'pkg' written in python.
 Works only on Arch Linux with base-devel and git!
 
-You can install it with command:
-
-curl -fsSL https://raw.githubusercontent.com/themythicdragonultra-source/pkg-installer/main/install.sh | bash
-
-or: 
+You can install it with:
 
 1. git clone https://github.com/themythicdragonultra-source/pkg-installer
 2. cd pkg-installer
