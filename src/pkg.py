@@ -242,6 +242,12 @@ def updatepkg():
 
     subprocess.run("rm -rf git/pkg-installer >> /dev/null",shell=True)
 
+    if os.path.exists("bin/user/pkg"):
+
+        print(f"Removing older versions of PKG (ctrl + c, if it isnt PKG binary)...\n")
+
+        subprocess.run("rm bin/user/pkg >> /dev/null", shell=True)
+
     print(f"Cloning source repository...\n")
     writelog(text="Cloning source repository...")
 
