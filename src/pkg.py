@@ -1,6 +1,6 @@
 #!/usr/bin/env python3.14
 
-# PKG installer v1.0.3 by TheLinuxDragon
+# PKG installer v1.1.0 by TheLinuxDragon
 # PKG is licensed under GPL v3.0. All rights reserved.
 
 # Official repository:
@@ -56,7 +56,7 @@ def checkstorage():
         subprocess.run("mkdir ~/.pkg/bin ~/.pkg/cache ~/.pkg/config ~/.pkg/git ~/.pkg/packages >> /dev/null", shell=True)
         subprocess.run("touch ~/.pkg/pkglist >> /dev/null", shell=True)
         subprocess.run("touch ~/.pkg/packages/pkg-installer >> /dev/null", shell=True)
-        subprocess.run("echo pkg-installer 1.0.2-1 >> ~/.pkg/packages/pkg-installer", shell=True)
+        subprocess.run("echo pkg-installer 1.1.0-1 >> ~/.pkg/packages/pkg-installer", shell=True)
         subprocess.run("echo pkg-installer >> ~/.pkg/pkglist", shell=True)
         subprocess.run("touch ~/.pkg/config/pkg.conf >> /dev/null", shell=True)
         subprocess.run("ln -s /usr/bin ~/.pkg/bin/bin >> /dev/null", shell=True)
@@ -74,6 +74,7 @@ def checkstorage():
         subprocess.run("ln -s ~/.pkg/cache ~/.cache/pkg >> /dev/null", shell=True)
         subprocess.run("ln -s ~/.pkg/config ~/.config/pkg >> /dev/null", shell=True)
         subprocess.run("ln -s /usr/bin/pkg ~/.pkg/pkg >> /dev/null", shell=True)
+
 
 def preparelogs():
 
@@ -113,10 +114,12 @@ def preparelogs():
 
     return pkglog
 
+
 def writelog(text):
 
     subprocess.run(f"echo {text} >> cache/logs/{log}", shell=True)
     subprocess.run(f"echo '' >> cache/logs/{log}", shell=True)
+
 
 def preparepackages():
 
@@ -194,6 +197,7 @@ def preparepackages():
 
     return plist
 
+
 def getupdates():
 
     writelog(text="Getting updates...")
@@ -218,7 +222,7 @@ def getupdates():
         print(f"[Y] -Yes, [n] - No\n")
 
         choice = input(f"Enter your choice: ")
-        if choice == "Y" or choice == "y" or choice == "":
+        if choice == "Y" or choice == "y" or choice == "" or choice == "\n":
 
             anwser = f"Anwser is: {choice}"
             writelog(text=anwser)
@@ -231,6 +235,7 @@ def getupdates():
             sys.exit(0)
 
     writelog(text="Versions are mactching!")
+
 
 def updatepkg():
 
@@ -277,6 +282,7 @@ def updatepkg():
     print(f"Done!\n")
     writelog(text="Update is successful!")
     sys.exit(0)
+
 
 def controllist(name, mode, operation):
 
@@ -374,6 +380,7 @@ def controllist(name, mode, operation):
 
     writelog(text="Added package names to ~/.pkg/pkglist")
 
+
 def listpkg():
 
     print(f"\nSyncing...\n")
@@ -395,6 +402,7 @@ def listpkg():
         print(i)
 
     print("")
+
 
 def pkg(pkglist, mode):
 
@@ -421,18 +429,68 @@ def pkg(pkglist, mode):
 
     if mode == "add":
 
-        for yaypkg in pkglist.yay:
+        installyay = True
 
-            writelog(text="Target package:")
-            writelog(text=yaypkg)
+        if pkglist.yay:
 
-            print(f"\nInstalling {yaypkg}...\n")
-            writelog(text="Installing...")
+            print(f"\nShow PKGBUILD?\n[Y] - Yes, [n] - No\n")
 
-            subprocess.run(fr"yay -S {yaypkg} --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' >> logs/{log}", shell=True, check=True, capture_output=True)
-            controllist(name=yaypkg, mode="yay", operation="add")
+            choice = input("Your choice: ")
+            print("")
 
-            writelog(text="Success!")
+            writelog(text="Asked to show PKGBUILDs")
+
+            if choice == "Y" or choice == "y" or choice == "" or choice == "\n":
+
+                writelog(text="Anwser is:")
+                writelog(text=choice)
+
+                for i in pkglist.yay:
+
+                    print(f"PKGBUILD of package {i}:\n")
+
+                    subprocess.run(f"yay -Gp {i}", shell=True)
+
+                    print("")
+
+                writelog(text="Showed PKGBUILDs of:")
+                writelog(text=pkglist.yay)
+                writelog(text="Asked if user wants to continue")
+
+                print(f"Continue?\n[Y] -Yes, [n] -No\n")
+
+                secchoice = input("Your choice: ")
+
+                if secchoice == "Y" or secchoice == "y" or secchoice == "" or secchoice == "\n":
+
+                    writelog(text="Anwser is: ")
+                    writelog(text=secchoice)
+
+                else:
+
+                    writelog(text="Anwser is: ")
+                    writelog(text=secchoice)
+
+                    installyay = False
+
+            else:
+
+                pass
+
+        if installyay == True:
+
+            for yaypkg in pkglist.yay:
+
+                writelog(text="Target package:")
+                writelog(text=yaypkg)
+
+                print(f"\nInstalling {yaypkg}...\n")
+                writelog(text="Installing...")
+
+                subprocess.run(fr"yay -S {yaypkg} --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' >> logs/{log}", shell=True, check=True, capture_output=True)
+                controllist(name=yaypkg, mode="yay", operation="add")
+
+                writelog(text="Success!")
 
         for flatpkg in pkglist.flat:
 
@@ -523,6 +581,7 @@ def pkg(pkglist, mode):
 
         subprocess.run("sudo -k", shell=True, check=True)
 
+
 def findpkg(pkglist):
 
     print("\nSyncing...")
@@ -567,7 +626,13 @@ def findpkg(pkglist):
 
     writelog(text="Successfully decoded package list: flatpkg")
 
+
 def systemupdate():
+
+    if sys.argv[2] == "--self":
+
+        writelog(text="Asked to self-update")
+        updatepkg()
 
     writelog(text="Updating packages")
     print(f"\nSyncing...\n")
@@ -637,11 +702,12 @@ def systemupdate():
 
     choice = input("Your choice: ")
 
-    if choice == "Y" or choice == "y":
+    if choice == "Y" or choice == "y" or choice == "" or choice == "\n":
         writelog(text="Rebooting...")
         subprocess.run("reboot",shell=True,check=True)
     else:
         pass
+
 
 def choose():
 
@@ -649,7 +715,7 @@ def choose():
 
     if sys.argv[1] == "-V" or sys.argv[1] == "-v":
 
-        print(f"\nPKG v1.0.3 by TheLinuxDragon")
+        print(f"\nPKG v1.1.0 by TheLinuxDragon")
         print(f"\nOfficial repository: https://github.com/themythicdragonultra-source/pkg-installer")
 
         writelog(text="Version displayed successfully. Starting printusage...")
@@ -714,6 +780,7 @@ def choose():
 
     return isitgood
 
+
 def printusage():
 
     writelog(text="Showed junk output Usage:...")
@@ -728,6 +795,7 @@ def printusage():
     print("clear - Cleans PKG cache")
     print("find - Find packages by name")
     print(f"list - List all installed packages")
+
 
 # ======================================================================================
 # MAIN

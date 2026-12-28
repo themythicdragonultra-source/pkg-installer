@@ -1,13 +1,13 @@
 # Maintainer: themythicdragonultra-source
 pkgname=pkg-installer
-pkgver=1.0.3
+pkgver=1.1.0
 pkgrel=1
-pkgdesc="PKG is a smart layer above pacman,yay,flatpak and snap,written in python. It provides easier package installation and system updating from one single binary in '~/.local/bin'."
+pkgdesc="PKG is a smart layer above pacman,yay,flatpak and snap,written in python. It provides easier package installation and system updating from one single binary in '/usr/bin'."
 arch=('x86_64')
 url="https://https://github.com/themythicdragonultra-source/pkg-installer"
 license=('GPL-3.0')
 conflicts=('pkg')
-replaces=('pkg-installer <1.0.2')
+replaces=('pkg-installer <1.1.0')
 depends=(
 	'git'
 	'base-devel'
