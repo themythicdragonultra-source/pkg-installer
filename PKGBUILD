@@ -1,19 +1,19 @@
 # Maintainer: themythicdragonultra-source
 pkgname=pkg-installer
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="PKG is a smart layer above pacman,yay,flatpak and snap,written in python. It provides easier package installation and system updating from one single binary in '/usr/bin'."
 arch=('x86_64')
 url="https://https://github.com/themythicdragonultra-source/pkg-installer"
 license=('GPL-3.0')
 conflicts=('pkg')
-replaces=('pkg-installer <1.1.0')
+replaces=('pkg-installer <1.1.1')
 depends=(
 	'git'
 	'base-devel'
 	'sudo'
 	'pacman>=7.1.0'
-	'yay>=13.1.1-1'
+	'paru>=2.2.1-1'
 	'snapd>=2.78-1'
 	'flatpak>=1:1.18.6-1'
 )

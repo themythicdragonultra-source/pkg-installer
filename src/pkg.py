@@ -1,6 +1,6 @@
 #!/usr/bin/env python3.14
 
-# PKG installer v1.1.0 by TheLinuxDragon
+# PKG installer v1.1.1 by TheLinuxDragon
 # PKG is licensed under GPL v3.0. All rights reserved.
 
 # Official repository:
@@ -56,7 +56,7 @@ def checkstorage():
         subprocess.run("mkdir ~/.pkg/bin ~/.pkg/cache ~/.pkg/config ~/.pkg/git ~/.pkg/packages >> /dev/null", shell=True)
         subprocess.run("touch ~/.pkg/pkglist >> /dev/null", shell=True)
         subprocess.run("touch ~/.pkg/packages/pkg-installer >> /dev/null", shell=True)
-        subprocess.run("echo pkg-installer 1.1.0-1 >> ~/.pkg/packages/pkg-installer", shell=True)
+        subprocess.run("echo pkg-installer 1.1.1-1 >> ~/.pkg/packages/pkg-installer", shell=True)
         subprocess.run("echo pkg-installer >> ~/.pkg/pkglist", shell=True)
         subprocess.run("touch ~/.pkg/config/pkg.conf >> /dev/null", shell=True)
         subprocess.run("ln -s /usr/bin ~/.pkg/bin/bin >> /dev/null", shell=True)
@@ -449,7 +449,7 @@ def pkg(pkglist, mode):
 
                     print(f"PKGBUILD of package {i}:\n")
 
-                    subprocess.run(f"yay -Gp {i}", shell=True)
+                    subprocess.run(f"paru -Gp {i}", shell=True)
 
                     print("")
 
@@ -487,8 +487,16 @@ def pkg(pkglist, mode):
                 print(f"\nInstalling {yaypkg}...\n")
                 writelog(text="Installing...")
 
-                subprocess.run(fr"yay -S {yaypkg} --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' >> logs/{log}", shell=True, check=True, capture_output=True)
-                controllist(name=yaypkg, mode="yay", operation="add")
+                if yaypkg.endswith(".pkg.tar.zst"):
+
+                    writelog(text="Skipping creating files in '~/.pkg/packages.... (Installing from file)")
+
+                    subprocess.run(fr"sudo pacman -U {yaypkg} --nnoconfirm 2>&1 | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' >> logs/{log}", shell=True, check=True, capture_output=True)
+
+                else:
+
+                    subprocess.run(fr"paru -S {yaypkg} --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' >> logs/{log}", shell=True, check=True, capture_output=True)
+                    controllist(name=yaypkg, mode="yay", operation="add")
 
                 writelog(text="Success!")
 
@@ -500,8 +508,23 @@ def pkg(pkglist, mode):
             print(f"\nInstalling {flatpkg}...\n")
             writelog(text="Installing...")
 
-            subprocess.run(f"flatpak install -y --noninteractive {flatpkg} >> logs/{log}", shell=True, check=True, capture_output=True)
-            controllist(name=flatpkg, mode="flatpak", operation="add")
+            if flatpkg.endswith(".flatpak"):
+
+                writelog(
+                    text="Skipping creating files in '~/.pkg/packages.... (Installing from file)"
+                )
+
+                subprocess.run(
+                    f"flatpak install -y --noninteractive {flatpkg} >> logs/{log}",
+                    shell=True,
+                    check=True,
+                    capture_output=True
+                )
+
+            else:
+
+                subprocess.run(f"flatpak install -y --noninteractive {flatpkg} >> logs/{log}", shell=True, check=True, capture_output=True)
+                controllist(name=flatpkg, mode="flatpak", operation="add")
 
             writelog(text="Success!")
 
@@ -513,8 +536,23 @@ def pkg(pkglist, mode):
             print(f"\nInstalling {snappkg}...\n")
             writelog(text="Installing...")
 
-            subprocess.run(f"sudo snap install {snappkg} >> logs/{log}", shell=True, check=True, capture_output=True)
-            controllist(name=snappkg, mode="snap", operation="add")
+            if snappkg.endswith(".snap"):
+
+                writelog(
+                    text="Skipping creating files in '~/.pkg/packages.... (Installing from file)"
+                )
+
+                subprocess.run(
+                    f"sudo snap install {snappkg} --dangerous >> logs/{log}",
+                    shell=True,
+                    check=True,
+                    capture_output=True
+                )
+
+            else:
+
+                subprocess.run(f"sudo snap install {snappkg} >> logs/{log}", shell=True, check=True, capture_output=True)
+                controllist(name=snappkg, mode="snap", operation="add")
 
             writelog(text="Success!")
 
@@ -533,7 +571,7 @@ def pkg(pkglist, mode):
             writelog(text="Removing...")
 
             subprocess.run(
-                fr"yay -Rns {yaypkg} --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' >> logs/{log}",
+                fr"paru -Rns {yaypkg} --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' >> logs/{log}",
                 shell=True,
                 check=True,
                 capture_output=True
@@ -602,7 +640,7 @@ def findpkg(pkglist):
          writelog(text="Searching for:")
          writelog(text=i)
 
-         yayresult = subprocess.run(f"yay -Ss {i}",shell=True,capture_output=True,check=True)
+         yayresult = subprocess.run(f"paru -Ss {i}",shell=True,capture_output=True,check=True)
          yaypkg = yayresult.stdout.decode("utf-8") + yaypkg
 
          snapresult = subprocess.run(f"snap find {i}",shell=True,capture_output=True,check=True)
@@ -647,7 +685,7 @@ def systemupdate():
 
     writelog(text="Updating packages in Arch repos...")
 
-    subprocess.run(fr"yay --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' >> logs/{log}",shell=True,capture_output=True,check=True)
+    subprocess.run(fr"paru --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' >> logs/{log}",shell=True,capture_output=True,check=True)
 
     print(f"Updating snap packages...\n")
     writelog(text="Updating snap packages...")
@@ -715,7 +753,7 @@ def choose():
 
     if sys.argv[1] == "-V" or sys.argv[1] == "-v":
 
-        print(f"\nPKG v1.1.0 by TheLinuxDragon")
+        print(f"\nPKG v1.1.1 by TheLinuxDragon")
         print(f"\nOfficial repository: https://github.com/themythicdragonultra-source/pkg-installer")
 
         writelog(text="Version displayed successfully. Starting printusage...")

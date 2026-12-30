@@ -1,6 +1,6 @@
 pkgbase = pkg-installer
 	pkgdesc = PKG is a smart layer above pacman,yay,flatpak and snap,written in python. It provides easier package installation and system updating from one single binary in '/usr/bin'.
-	pkgver = 1.1.0
+	pkgver = 1.1.1
 	pkgrel = 1
 	url = https://https://github.com/themythicdragonultra-source/pkg-installer
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = pkg-installer
 	depends = base-devel
 	depends = sudo
 	depends = pacman>=7.1.0
-	depends = yay>=13.1.1-1
+	depends = paru>=2.2.1-1
 	depends = snapd>=2.78-1
 	depends = flatpak>=1:1.18.6-1
 	conflicts = pkg
-	replaces = pkg-installer <1.1.0
+	replaces = pkg-installer <1.1.1
 	source = https://github.com/themythicdragonultra-source/pkg-installer.git
 	sha256sums = 1e9d8bbb29289263b8bd83165d7887c9b1aa0f08456c2b16d35ff0ea03e60b48
 
