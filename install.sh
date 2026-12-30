@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # PKG install script
-# Current version: 1.1.1
+# Current version: 1.1.2
 # Works on Arch Linux only!
 
 echo ""

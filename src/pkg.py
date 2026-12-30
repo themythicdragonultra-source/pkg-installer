@@ -1,6 +1,6 @@
 #!/usr/bin/env python3.14
 
-# PKG installer v1.1.1 by TheLinuxDragon
+# PKG installer v1.1.2 by TheLinuxDragon
 # PKG is licensed under GPL v3.0. All rights reserved.
 
 # Official repository:
@@ -56,7 +56,7 @@ def checkstorage():
         subprocess.run("mkdir ~/.pkg/bin ~/.pkg/cache ~/.pkg/config ~/.pkg/git ~/.pkg/packages >> /dev/null", shell=True)
         subprocess.run("touch ~/.pkg/pkglist >> /dev/null", shell=True)
         subprocess.run("touch ~/.pkg/packages/pkg-installer >> /dev/null", shell=True)
-        subprocess.run("echo pkg-installer 1.1.1-1 >> ~/.pkg/packages/pkg-installer", shell=True)
+        subprocess.run("echo pkg-installer 1.1.2-1 >> ~/.pkg/packages/pkg-installer", shell=True)
         subprocess.run("echo pkg-installer >> ~/.pkg/pkglist", shell=True)
         subprocess.run("touch ~/.pkg/config/pkg.conf >> /dev/null", shell=True)
         subprocess.run("ln -s /usr/bin ~/.pkg/bin/bin >> /dev/null", shell=True)
@@ -667,84 +667,91 @@ def findpkg(pkglist):
 
 def systemupdate():
 
-    if sys.argv[2] == "--self":
+    if len(sys.argv) == 2:
+
+        writelog(text="Updating packages")
+        print(f"\nSyncing...\n")
+        time.sleep(1)
+
+        print("[Warning] PKG needs sudo priveleges to update your system!")
+        writelog(text="Asking for sudo priveleges!")
+
+        subprocess.run("sudo -v",shell=True,check=True)
+
+        print(f"\nUpdating packages in Arch repos...\n")
+
+        writelog(text="Updating packages in Arch repos...")
+
+        subprocess.run(fr"paru --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' >> logs/{log}",shell=True,capture_output=True,check=True)
+
+        print(f"Updating snap packages...\n")
+        writelog(text="Updating snap packages...")
+
+        subprocess.run(f"sudo snap refresh >> logs/{log}",shell=True,capture_output=True,check=True)
+
+        print(f"Updating Flatpak packages...\n")
+        writelog(text="Updating Flatpak packages...")
+
+        subprocess.run(f"flatpak update -y --noninteractive >> logs/{log}",shell=True,capture_output=True,check=True)
+
+        print(f"Running post-update hooks...\n")
+        writelog(text="Update finished successfully!")
+
+        print(f"--Generating initramfs...")
+        writelog(text="Running mkinitcpio...")
+        print(f" Done!\n")
+
+        subprocess.run(f"sudo mkinitcpio -P >> logs/{log}",shell=True,check=True, capture_output=True)
+
+        print(f"--Updating GRUB...")
+        writelog(text="Running grub-mkconfig...")
+
+        isgrubinstalled = False
+        result = os.listdir("/boot")
+
+        for i in result:
+            if i == "grub":
+                isgrubinstalled = True
+            else:
+                continue
+
+        if isgrubinstalled:
+            writelog(text="Grub is installed! Regenerating config...")
+            subprocess.run(
+                f"sudo grub-mkconfig -o /boot/grub/grub.cfg >> logs/{log}",
+                shell=True,
+                check=True,
+                capture_output=True
+            )
+            print(f" Done!\n")
+        else:
+            writelog(text="Grub is not installed! Skipping...")
+            print(f"Grub is not installed! Skipping...\n")
+            pass
+
+        print(f"Post-update hooks finished successfully!\n")
+        writelog(text="Post-update hooks finished successfully!")
+
+        subprocess.run("sudo -k", shell=True, check=True, capture_output=True)
+
+        print(f"System update and posthooks are finished successfully!")
+        writelog(text="System update and posthooks are finished successfully!")
+
+        print(f"Do you want to reboot?")
+        print(f"[Y/n]\n")
+
+        choice = input("Your choice: ")
+
+        if choice == "Y" or choice == "y" or choice == "" or choice == "\n":
+            writelog(text="Rebooting...")
+            subprocess.run("reboot", shell=True, check=True)
+        else:
+            pass
+
+    elif sys.argv[2] == "--self":
 
         writelog(text="Asked to self-update")
         updatepkg()
-
-    writelog(text="Updating packages")
-    print(f"\nSyncing...\n")
-    time.sleep(1)
-
-    print("[Warning] PKG needs sudo priveleges to update your system!")
-    writelog(text="Asking for sudo priveleges!")
-
-    subprocess.run("sudo -v",shell=True,check=True)
-
-    print(f"\nUpdating packages in Arch repos...\n")
-
-    writelog(text="Updating packages in Arch repos...")
-
-    subprocess.run(fr"paru --noconfirm 2>&1 | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' >> logs/{log}",shell=True,capture_output=True,check=True)
-
-    print(f"Updating snap packages...\n")
-    writelog(text="Updating snap packages...")
-
-    subprocess.run(f"sudo snap refresh >> logs/{log}",shell=True,capture_output=True,check=True)
-
-    print(f"Updating Flatpak packages...\n")
-    writelog(text="Updating Flatpak packages...")
-
-    subprocess.run(f"flatpak update -y --noninteractive >> logs/{log}",shell=True,capture_output=True,check=True)
-
-    print(f"Running post-update hooks...\n")
-    writelog(text="Update finished successfully!")
-
-    print(f"--Generating initramfs...")
-    writelog(text="Running mkinitcpio...")
-    print(f" Done!\n")
-
-    subprocess.run(f"sudo mkinitcpio -P >> logs/{log}",shell=True,check=True, capture_output=True)
-
-    print(f"--Updating GRUB...")
-    writelog(text="Running grub-mkconfig...")
-
-    isgrubinstalled = False
-    result = os.listdir("/boot")
-
-    for i in result:
-        if i == "grub":
-            isgrubinstalled = True
-        else:
-            continue
-
-    if isgrubinstalled:
-        writelog(text="Grub is installed! Regenerating config...")
-        subprocess.run(f"sudo grub-mkconfig -o /boot/grub/grub.cfg >> logs/{log}",shell=True,check=True,capture_output=True)
-        print(f" Done!\n")
-    else:
-        writelog(text="Grub is not installed! Skipping...")
-        print(f"Grub is not installed! Skipping...\n")
-        pass
-
-    print(f"Post-update hooks finished successfully!\n")
-    writelog(text="Post-update hooks finished successfully!")
-
-    subprocess.run("sudo -k",shell=True,check=True,capture_output=True)
-
-    print(f"System update and posthooks are finished successfully!")
-    writelog(text="System update and posthooks are finished successfully!")
-
-    print(f"Do you want to reboot?")
-    print(f"[Y/n]\n")
-
-    choice = input("Your choice: ")
-
-    if choice == "Y" or choice == "y" or choice == "" or choice == "\n":
-        writelog(text="Rebooting...")
-        subprocess.run("reboot",shell=True,check=True)
-    else:
-        pass
 
 
 def choose():
@@ -753,7 +760,7 @@ def choose():
 
     if sys.argv[1] == "-V" or sys.argv[1] == "-v":
 
-        print(f"\nPKG v1.1.1 by TheLinuxDragon")
+        print(f"\nPKG v1.1.2 by TheLinuxDragon")
         print(f"\nOfficial repository: https://github.com/themythicdragonultra-source/pkg-installer")
 
         writelog(text="Version displayed successfully. Starting printusage...")
